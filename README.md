@@ -8,6 +8,22 @@ This is a **showcase repository**. The full codebase (1,200+ files) is private. 
 
 ---
 
+## Screenshots
+
+Screens from the running app (desktop). The account shown is a demo user.
+
+| Home | My Money |
+|---|---|
+| ![Home](screenshots/home.png) | ![My Money](screenshots/money.png) |
+| **Shop** | **Smart search: "phones under 300k"** |
+| ![Shop](screenshots/shop.png) | ![Search](screenshots/search.png) |
+| **A seller's storefront** | **Vendl TV** |
+| ![Storefront](screenshots/storefront.png) | ![Vendl TV](screenshots/tv.png) |
+| **Vendl Pro** | **Landing page** |
+| ![Vendl Pro](screenshots/pro.png) | ![Landing](screenshots/landing.png) |
+
+---
+
 ## Contents
 
 1. [Wallet and payments](#1-wallet-and-payments)
@@ -61,6 +77,8 @@ This is a **showcase repository**. The full codebase (1,200+ files) is private. 
 
 ## 3. Shop: the marketplace
 
+![Shop: the marketplace](screenshots/shop.png)
+
 - **Built for everyone, not one campus:** a location switcher (near you, everywhere, or a chosen state or area), with "near you" kept separate from "other places".
 - **Natural-language search:**
   - "iPhone 13 under ₦300,000", "affordable furniture in Akure", "used generators", "laptop repair services".
@@ -82,6 +100,8 @@ This is a **showcase repository**. The full codebase (1,200+ files) is private. 
 - **Restock alerts, ratings and reviews,** and each seller's typical response time.
 
 ## 4. Storefronts: selling on Vendl
+
+![Storefronts: selling on Vendl](screenshots/storefront.png)
 
 - **Your own store link:** a public storefront page with logo, banner, opening hours, location and reviews.
 - **Guided store onboarding:** business documents are uploaded and kept private.
@@ -118,6 +138,8 @@ This is a **showcase repository**. The full codebase (1,200+ files) is private. 
 
 ## 7. Vendl Pro and branded receipts
 
+![Vendl Pro and branded receipts](screenshots/pro.png)
+
 - **Vendl Pro:** a subscription for sellers.
   - Monthly or yearly, paid from the wallet, with a free trial.
   - Lower fees per sale, free featured weeks, more listings and advanced analytics (conversion funnel, best hours, repeat buyers, CSV export).
@@ -128,6 +150,8 @@ This is a **showcase repository**. The full codebase (1,200+ files) is private. 
 - **Official Vendl receipt:** admins choose which of the seven designs Vendl itself uses.
 
 ## 8. Vendl TV
+
+![Vendl TV](screenshots/tv.png)
 
 - **A cinematic, always-dark TV screen** with three sections, **Live TV, Shows and Movies**, switched from a nav bar inside the hero.
 - **Ambient background:** blurred colour from whatever is playing, behind full-width hero artwork.
@@ -150,6 +174,8 @@ This is a **showcase repository**. The full codebase (1,200+ files) is private. 
 - **Admin oversight** of active, completed and expired splits.
 
 ## 11. My Money
+
+![My Money](screenshots/money.png)
 
 A full money manager. Every figure is honest about where it comes from.
 
