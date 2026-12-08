@@ -1,0 +1,147 @@
+/* Receipt paper looks for components/receipt-paper.php.
+   Every look is the same markup; decorations (pin, tape, smiley, heart, note, barcode) are shown per look.
+   Paper is always light, like real paper, in light and dark mode. Prints in colour. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Space+Mono:wght@400;700&family=Patrick+Hand&family=Caveat:wght@600;700&family=Pacifico&family=Courier+Prime:wght@400;700&display=swap');
+
+.rcp { --ink:#1c2230; --mute:#6b7280; --paper:#fffdf8; --rule:rgba(0,0,0,.14); --hl:#0EA672;
+  position:relative; width:100%; max-width:420px; margin:0 auto; padding:34px 30px 28px; background:var(--paper); color:var(--ink);
+  font:400 13px/1.45 'Space Mono', ui-monospace, monospace; box-shadow:0 24px 50px -28px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.08);
+  -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.rcp * { box-sizing:border-box; }
+.rcp :is(h2, p, dl, dd, ol) { margin:0; padding:0; }
+.rcp svg { display:block; }
+.rcp-pin, .rcp-tape, .rcp-smile, .rcp-heart, .rcp-note, .rcp-cols, .rcp-thanks, .rcp-bar, .rcp-items .n em { display:none; }
+
+/* shared bones */
+.rcp-head { text-align:center; display:flex; flex-direction:column; align-items:center; gap:6px; }
+.rcp-logo { max-width:170px; max-height:64px; object-fit:contain; }
+.rcp-brandword { font:800 28px/1 'Fraunces', serif; letter-spacing:-.02em; }
+.rcp-title { font:700 13px/1 'Space Mono', monospace; letter-spacing:.3em; text-transform:uppercase; display:inline-flex; align-items:center; gap:6px; }
+.rcp-sub { font-size:11px; color:var(--mute); }
+.rcp-status { font-size:10.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:3px 10px; border:1.5px solid currentColor; border-radius:99px; color:var(--hl); }
+.rcp-items { list-style:none; margin:22px 0 0 !important; }
+.rcp-items li { display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:start; padding:10px 0; border-top:1px dashed var(--rule); }
+.rcp-items li:first-child { border-top:0; }
+.rcp-items .q { white-space:nowrap; } .rcp-items .q i { font-style:normal; }
+.rcp-items .n b { font-weight:700; display:block; } .rcp-items .n small { display:block; color:var(--mute); font-size:11.5px; }
+.rcp-items .p { font-weight:700; white-space:nowrap; }
+.rcp-sum { margin-top:10px !important; padding-top:10px; border-top:1px dashed var(--rule); }
+.rcp-sum div, .rcp-meta div { display:flex; justify-content:space-between; gap:14px; padding:2px 0; }
+.rcp-sum dt { color:var(--mute); } .rcp-sum dd { white-space:nowrap; }
+.rcp-sum .tot { margin-top:6px; padding-top:8px; border-top:2px solid var(--ink); font-size:16px; font-weight:700; }
+.rcp-sum .tot dt { color:var(--ink); }
+.rcp-meta { margin-top:18px !important; font-size:11.5px; }
+.rcp-meta dt { color:var(--mute); } .rcp-meta dd { text-align:right; word-break:break-all; }
+.rcp-bar { margin-top:20px; text-align:center; }
+.rcp-bar svg { width:78%; height:46px; margin:0 auto; fill:currentColor; }
+.rcp-bar span { display:block; font-size:10px; letter-spacing:.14em; margin-top:4px; }
+.rcp-foot { margin-top:18px; text-align:center; display:flex; flex-direction:column; gap:4px; align-items:center; font-size:10.5px; color:var(--mute); }
+.rcp-seal { font-weight:700; color:var(--ink); letter-spacing:.05em; }
+
+/* 1. Classic: clean Vendl ticket with punched sides */
+.rcp--classic { border-radius:22px; background:#fff;
+  -webkit-mask:radial-gradient(circle 11px at 0 190px, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% 190px, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask:radial-gradient(circle 11px at 0 190px, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% 190px, #0000 98%, #000) right / 51% 100% no-repeat; }
+.rcp--classic .rcp-title { color:var(--mute); }
+
+/* 2. Parlor (cream, navy, serif item names, dotted rules, barcode) */
+.rcp--parlor { --ink:#1f4a86; --mute:#3d649b; --paper:#fbf7ea; --rule:rgba(31,74,134,.55); --hl:#1f4a86; padding:40px 34px 30px; transform:rotate(-1deg); }
+.rcp--parlor .rcp-logo { filter:none; }
+.rcp--parlor .rcp-brandword { font-size:40px; color:var(--ink); }
+.rcp--parlor .rcp-title { display:none; }
+.rcp--parlor .rcp-cols { display:grid; grid-template-columns:1fr auto; margin-top:24px; padding-bottom:6px; border-bottom:2px dotted var(--rule); font-weight:700; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; }
+.rcp--parlor .rcp-cols span:first-child { display:none; } .rcp--parlor .rcp-cols span:nth-child(2)::after { content:' purchased'; }
+.rcp--parlor .rcp-items { margin-top:6px !important; }
+.rcp--parlor .rcp-items li { grid-template-columns:1fr auto; border-top:2px dotted var(--rule); padding:14px 0; }
+.rcp--parlor .rcp-items li:first-child { border-top:0; }
+.rcp--parlor .rcp-items .q { order:3; grid-column:1; font-size:11.5px; color:var(--mute); font-family:'Inter', system-ui, sans-serif; } .rcp--parlor .rcp-items .q::before { content:'Amount: '; } .rcp--parlor .rcp-items .q i { display:none; }
+.rcp--parlor .rcp-items .n em { display:inline; font-style:normal; font-size:11px; color:var(--mute); margin-right:8px; vertical-align:top; }
+.rcp--parlor .rcp-items .n b { display:inline; font:800 21px/1.1 'Fraunces', serif; }
+.rcp--parlor .rcp-items .p { font-size:16px; align-self:center; }
+.rcp--parlor .rcp-sum { border-top:2px dotted var(--rule); text-transform:uppercase; font-size:12px; letter-spacing:.04em; }
+.rcp--parlor .rcp-sum dt { color:var(--ink); }
+.rcp--parlor .rcp-sum .tot { border-top:0; font-size:16px; margin-top:10px; padding-bottom:12px; border-bottom:2px dotted var(--rule); }
+.rcp--parlor .rcp-bar { display:block; color:var(--ink); }
+.rcp--parlor .rcp-foot { color:var(--ink); }
+
+/* 3. Smiley: white card, double frame, hand-drawn type */
+.rcp--smiley { --ink:#111; --mute:#333; --paper:#fff; --rule:#111; font:400 17px/1.35 'Patrick Hand', 'Comic Sans MS', cursive; border:3px solid #111; outline:2px solid #111; outline-offset:5px; padding:30px 28px; }
+.rcp--smiley .rcp-smile { display:block; width:58px; color:#111; }
+.rcp--smiley .rcp-logo { max-height:48px; order:-1; }
+.rcp--smiley .rcp-title { font:400 52px/1 'Patrick Hand', cursive; letter-spacing:0; text-transform:none; }
+.rcp--smiley .rcp-status { color:#111; font:400 14px 'Patrick Hand', cursive; letter-spacing:.04em; }
+.rcp--smiley .rcp-cols { display:grid; grid-template-columns:52px 1fr auto; margin-top:18px; padding-top:12px; border-top:3px solid #111; text-transform:lowercase; }
+.rcp--smiley .rcp-cols span:first-child::after { content:'.'; } .rcp--smiley .rcp-cols span:nth-child(2)::after { content:'/s'; }
+.rcp--smiley .rcp-items { margin-top:6px !important; min-height:120px; }
+.rcp--smiley .rcp-items li { grid-template-columns:40px 1fr auto; border:0; padding:4px 0; }
+.rcp--smiley .rcp-items .q i { display:none; } .rcp--smiley .rcp-items .n b { font-weight:400; } .rcp--smiley .rcp-items .p { font-weight:400; }
+.rcp--smiley .rcp-sum { border-top:0; }
+.rcp--smiley .rcp-sum div { justify-content:flex-end; } .rcp--smiley .rcp-sum dt::after { content:' :'; } .rcp--smiley .rcp-sum dd { min-width:90px; text-align:right; }
+.rcp--smiley .rcp-sum .tot { border-top:3px solid #111; border-bottom:3px solid #111; padding:8px 0; font-size:20px; font-weight:400; }
+.rcp--smiley .rcp-meta { font-size:17px; padding-left:20%; } .rcp--smiley .rcp-meta div { justify-content:flex-start; } .rcp--smiley .rcp-meta dt { color:#111; } .rcp--smiley .rcp-meta dt::after { content:' :'; } .rcp--smiley .rcp-meta dd { text-align:left; }
+.rcp--smiley .rcp-foot { color:#111; font-size:14px; } .rcp--smiley .rcp-thanks { display:block; font-size:20px; text-transform:uppercase; letter-spacing:.1em; }
+
+/* 4. Notebook: lined paper, red margin, punched holes, safety pin, pink sticky note */
+.rcp--notebook { --ink:#283a7a; --mute:#c0506a; --paper:#fbfcff; --rule:rgba(90,130,200,.35); padding:52px 26px 30px 66px; font:600 19px/32px 'Caveat', cursive;
+  background:linear-gradient(90deg, transparent 50px, rgba(220,90,110,.55) 50px 52px, transparent 52px 56px, rgba(220,90,110,.55) 56px 58px, transparent 58px),
+             repeating-linear-gradient(180deg, transparent 0 31px, rgba(90,130,200,.32) 31px 32px) 0 14px, var(--paper);
+  -webkit-mask:radial-gradient(circle 9px at 22px 20px, #0000 97%, #000) 0 0 / 44px 100% repeat-x; mask:radial-gradient(circle 9px at 22px 20px, #0000 97%, #000) 0 0 / 44px 100% repeat-x; transform:rotate(.6deg); }
+.rcp--notebook .rcp-pin { display:block; position:absolute; left:-18px; top:22px; width:150px; transform:rotate(-22deg); z-index:2; }
+.rcp--notebook .rcp-title { font:700 46px/1 'Caveat', cursive; letter-spacing:0; text-transform:none; color:var(--ink); padding:4px 18px; border:2px dashed rgba(90,140,220,.6); border-radius:40px; }
+.rcp--notebook .rcp-heart { display:inline-block; width:34px; color:#e58da0; transform:rotate(12deg); }
+.rcp--notebook .rcp-logo { max-height:44px; }
+.rcp--notebook .rcp-sub, .rcp--notebook .rcp-status { font-family:'Caveat', cursive; font-size:17px; letter-spacing:0; }
+.rcp--notebook .rcp-status { color:var(--mute); }
+.rcp--notebook .rcp-cols { display:grid; grid-template-columns:44px 1fr auto; margin-top:10px; color:var(--mute); text-transform:uppercase; font-weight:700; }
+.rcp--notebook .rcp-items { margin-top:0 !important; }
+.rcp--notebook .rcp-items li { grid-template-columns:30px 1fr auto; border:0; padding:0; }
+.rcp--notebook .rcp-items .q i { display:none; } .rcp--notebook .rcp-items .n b { font-weight:600; } .rcp--notebook .rcp-items .n small { font-size:16px; line-height:32px; }
+.rcp--notebook .rcp-sum, .rcp--notebook .rcp-sum .tot { border:0; padding:0; margin:0 !important; }
+.rcp--notebook .rcp-sum .tot dt { color:var(--mute); font-size:26px; } .rcp--notebook .rcp-sum .tot dd { font-size:24px; }
+.rcp--notebook .rcp-note { display:block; position:relative; margin:22px 0 4px -36px; padding:18px 18px 14px; background:#fbe3ea; transform:rotate(-1.5deg); font-size:22px; color:var(--ink); }
+.rcp--notebook .rcp-note-tape { position:absolute; left:-10px; top:-12px; width:120px; height:26px; transform:rotate(-4deg); background:repeating-linear-gradient(45deg, #f7a8b4 0 6px, #f9c1ca 6px 12px); opacity:.85; }
+.rcp--notebook .rcp-smile2 { display:block; width:46px; color:#f0b744; margin-top:6px; }
+.rcp--notebook .rcp-meta { font-size:17px; line-height:28px; } .rcp--notebook .rcp-meta dt { color:var(--mute); }
+.rcp--notebook .rcp-foot { color:var(--ink); font-family:'Caveat', cursive; font-size:16px; }
+
+/* 5. Thermal: narrow till roll, monospace, barcode */
+.rcp--thermal { --ink:#2a2a2a; --mute:#555; --paper:#f3efe4; --rule:#999; max-width:330px; padding:28px 22px 22px; font:400 13px/1.5 'Courier Prime', monospace; text-transform:uppercase; border-radius:6px 6px 2px 2px;
+  background:linear-gradient(180deg, #e9dfc7 0, var(--paper) 46%); box-shadow:0 30px 40px -30px rgba(0,0,0,.6), inset 0 0 40px rgba(0,0,0,.04); }
+.rcp--thermal .rcp-logo { max-height:40px; filter:grayscale(1) contrast(1.2); }
+.rcp--thermal .rcp-title { font-family:'Courier Prime', monospace; letter-spacing:.06em; }
+.rcp--thermal .rcp-status { color:var(--ink); border-radius:0; border-width:1px; }
+.rcp--thermal .rcp-items li { border-top:0; padding:2px 0; }
+.rcp--thermal .rcp-sum { border-top:0; } .rcp--thermal .rcp-sum .tot { border-top:3px double var(--ink); border-bottom:3px double var(--ink); padding:4px 0; }
+.rcp--thermal .rcp-bar { display:block; color:#222; }
+.rcp--thermal .rcp-thanks { display:block; font-size:12px; } .rcp--thermal .rcp-thanks::after { content:' · please retain receipt'; }
+
+/* 6. Taped: minimal type-written slip, tape on top, torn right edge */
+.rcp--taped { --ink:#222; --mute:#444; --paper:#f2f0ec; --rule:#888; padding:64px 40px 40px; font:400 13px/1.5 'Space Mono', monospace; text-transform:uppercase;
+  background:radial-gradient(120% 80% at 30% 0, #f7f6f2, var(--paper)); clip-path:polygon(0 0, 100% 0, 99% 8%, 100% 16%, 99.2% 30%, 100% 44%, 99% 58%, 100% 72%, 99.3% 86%, 100% 100%, 0 100%); }
+.rcp--taped .rcp-tape { display:block; position:absolute; left:50%; top:-6px; width:120px; height:34px; transform:translateX(-60%) rotate(-3deg); background:rgba(235,235,228,.75); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+.rcp--taped .rcp-logo { max-height:36px; filter:grayscale(1); }
+.rcp--taped .rcp-title { font-weight:400; letter-spacing:.04em; }
+.rcp--taped .rcp-status { border:0; color:var(--ink); padding:0; letter-spacing:.04em; font-weight:400; }
+.rcp--taped .rcp-items li { border:0; padding:12px 0; } .rcp--taped .rcp-items .q::after { content:''; } .rcp--taped .rcp-items .n b { font-weight:400; } .rcp--taped .rcp-items .p { font-weight:400; }
+.rcp--taped .rcp-sum { border-top:1px dashed var(--rule); margin-top:18px !important; padding-top:18px; } .rcp--taped .rcp-sum .tot { border:0; font-weight:400; font-size:13px; margin-top:16px; }
+.rcp--taped .rcp-foot { color:var(--ink); }
+
+/* 7. Scoop: retro order pad, red script, teal grid, zigzag top and bottom */
+.rcp--scoop { --ink:#1f6f6b; --mute:#1f6f6b; --paper:#f7f1dc; --rule:#1f6f6b; --red:#a5181c; padding:44px 30px 40px; font:400 14px/1.4 'Space Mono', monospace;
+  --z:16px; -webkit-mask:conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / var(--z) 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / var(--z) 51% repeat-x;
+  mask:conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / var(--z) 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / var(--z) 51% repeat-x; transform:rotate(-2deg); }
+.rcp--scoop .rcp-brandword { font:400 48px/1.1 'Pacifico', cursive; color:var(--red); }
+.rcp--scoop .rcp-title { font:400 22px/1 'Space Mono', monospace; letter-spacing:0; text-transform:none; color:var(--ink); }
+.rcp--scoop .rcp-title::before { content:'Order '; }
+.rcp--scoop .rcp-status { color:var(--red); }
+.rcp--scoop .rcp-cols { display:grid; grid-template-columns:44px 1fr 90px; margin-top:18px; border-top:1.5px solid var(--rule); border-bottom:1.5px solid var(--rule); font-weight:700; font-size:12px; text-transform:uppercase; }
+.rcp--scoop .rcp-cols span { padding:6px 6px; } .rcp--scoop .rcp-cols span + span { border-left:1.5px solid var(--rule); } .rcp--scoop .rcp-cols span:last-child { text-align:right; }
+.rcp--scoop .rcp-items { margin-top:0 !important; }
+.rcp--scoop .rcp-items li { grid-template-columns:44px 1fr 90px; gap:0; padding:0; border-top:0; border-bottom:1.5px solid var(--rule); }
+.rcp--scoop .rcp-items li > span { padding:6px 6px; } .rcp--scoop .rcp-items li > span + span { border-left:1.5px solid var(--rule); }
+.rcp--scoop .rcp-items .q i { display:none; } .rcp--scoop .rcp-items .p { text-align:right; font:400 19px/1.2 'Caveat', cursive; color:#222; } .rcp--scoop .rcp-items .n b { font:600 20px/1.2 'Caveat', cursive; color:#222; }
+.rcp--scoop .rcp-sum { border:0; } .rcp--scoop .rcp-sum .tot { border-top:1.5px solid var(--rule); border-bottom:1.5px solid var(--rule); font-size:15px; text-transform:uppercase; } .rcp--scoop .rcp-sum .tot dd { font:700 24px/1 'Caveat', cursive; color:#222; }
+.rcp--scoop .rcp-thanks { display:block; font:400 30px/1.1 'Pacifico', cursive; color:var(--red); transform:rotate(-4deg); align-self:flex-start; margin:4px 0 12px; }
+.rcp--scoop .rcp-foot { color:var(--ink); }
+
+@media (prefers-reduced-motion: no-preference) { .rcp { transition:transform .2s; } }
